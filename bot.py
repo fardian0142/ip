@@ -371,7 +371,7 @@ def generate_caption(ips):
 
 ‼️ <b>جهت جواب‌دهی هرچه بهتر، قبل از استفاده ipها رو کپی و با Vpn خاموش اسکن کنید.</b>
 
-<blockquote><b>🔹 <a href="https://t.me/aristapanel/47250">اسکنر آریستا</a></b></blockquote>
+<blockquote><b>🔹 <a href="https://t.me/aristapanel/53977">اسکنر آریستا</a></b></blockquote>
 
 
 ➖➖➖➖➖➖➖➖
