@@ -26,9 +26,7 @@ logger = logging.getLogger(__name__)
 
 DB_PATH = "sent_ips.db"
 
-STICKER_ID = (
-    "CAACAgQAAxkBAAFQIPRqZX1vfKzcJTDOKhYm6L84PiHTPAACnB4AAnBPKVNG_ENzw04GOz0E"
-)
+STICKER_ID = "CAACAgQAAxkBAAFYxptrEvj5qdzfWjvHLfJHlwptMKnR9gACWiIAAk68mVDQEbgxLe-RKj0E"
 
 
 class TelegramSender:
@@ -86,13 +84,13 @@ class TelegramSender:
             message_id = result["result"]["message_id"]
 
             logger.info(
-                f"Logo sticker sent successfully: {message_id}"
+                f"Sticker sent successfully: {message_id}"
             )
 
             return message_id
 
         logger.error(
-            "Logo sticker was not accepted by Telegram."
+            "Sticker was not accepted by Telegram."
         )
 
         return None
@@ -398,6 +396,8 @@ def send_ips_to_channel(
     posts = 0
     sent_in_run = []
 
+    sender.send_sticker()
+
     for i in range(
         0,
         len(ips),
@@ -454,21 +454,6 @@ def send_ips_to_channel(
         mark_as_sent_batch(
             sent_in_run
         )
-
-        sticker_id = sender.send_sticker()
-
-        if sticker_id:
-
-            logger.info(
-                f"Logo sticker sent successfully: "
-                f"{sticker_id}"
-            )
-
-        else:
-
-            logger.warning(
-                "Failed to send logo sticker."
-            )
 
     logger.info(
         f"Total {total_sent} IPs sent "
